@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CampusDrop</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>CampusDrop</h1>
+        <nav><button data-page="dashboard" class="active">Dashboard</button><button
+                data-page="register">Register</button><button data-page="track">Track</button><button
+                data-page="manage">Manage</button></nav>
+    </header>
+    <main>
+        <section id="dashboard" class="page active">
+            <div class="hero">
+                <section class="her1">
+                    <p>CAMPUS PARCEL MANAGEMENT</p>
+                    <h2>Every parcel.<br>One place.</h2>
+                    <p>Register and track packages entering and leaving campus.</p><button data-go="register">Register a
+                        parcel</button>
+                </section>
+                <section class="her2">
+                    <img src="/img/paqj022y.h4a.webp" alt="Logo">
+                </section>
+            </div>
+            <div class="stats">
+                <article>Total parcels<strong id="total">0</strong></article>
+                <article>Awaiting collection<strong id="pending">0</strong></article>
+                <article>Completed<strong id="completed">0</strong></article>
+            </div>
+            <h3>Recent parcels</h3>
+            <div id="recent" class="panel">No parcels registered yet.</div>
+        </section>
+        <section id="register" class="page">
+            <div class="register-layout">
+                <section id="reg1">
+                    <h2>Register a parcel</h2>
+                    <form id="parcelForm" class="panel">
+                        <label>Product / item name<input id="item" required
+                                placeholder="e.g., Amazon Books, Laptop Charger"></label>
+                        <label>Direction<select id="direction">
+                                <option>Incoming</option>
+                                <option>Outgoing</option>
+                            </select></label><label>Courier company<input id="courier" required></label><label>AWB /
+                            tracking
+                            number<input id="awb"></label><label>Student / recipient name<input id="person"
+                                required></label><label>Enrollment number<input id="enrollment"></label><label>Hostel /
+                            location<input id="location"></label><button>Save parcel</button>
+                    </form>
+                </section>
+                <section id="reg2">
+                    <img src="/img/vecteezy_boxes-stack-for-delivery-on-transparent-background_48564528.png"
+                        alt="Stack of delivery boxes">
+                </section>
+            </div>
+        </section>
+        <section id="track" class="page">
+            <h2>Track a parcel</h2>
+            <form id="trackForm" class="search"><input id="trackInput" required
+                    placeholder="CampusDrop ID or AWB"><button>Track</button></form>
+            <div id="trackResult" class="panel">Enter a parcel ID or AWB number.</div>
+            <img id="trackimg" src="/img/track_order.jpeg" alt="track parcel">
+            <br>
+            <strong id="doorstep">Almost at your Doorstep!</strong>
+        </section>
+        <section id="manage" class="page">
+            <h2>Manage parcels</h2><input id="search" placeholder="Search ID, name, AWB or courier">
+            <div class="panel table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Recipient</th>
+                            <th>Direction</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+                <p id="empty">No parcels found.</p>
+            </div>
+        </section>
+        <footer></footer>
+    </main>
+    <footer></footer>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        emailjs.init("pgugfRDyta--A-DbQ");
+    </script>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
